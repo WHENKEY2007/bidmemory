@@ -1,0 +1,5 @@
+hindsight-client
+groq
+band-sdk[langgraph]
+streamlit
+python-dotenv
