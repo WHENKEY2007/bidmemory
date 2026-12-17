@@ -1,0 +1,13 @@
+# Copy this file to agent_config.yaml and fill in the real values from Band.
+# agent_config.yaml is gitignored. Never commit real API keys.
+# One top-level key per agent; register each agent separately in Band
+# (Agents -> Connect remote agent). The API key is shown only once.
+eligibility:
+  agent_id: "<ID from Band>"
+  api_key: "<API key from Band>"
+pricing:
+  agent_id: "<ID from Band>"
+  api_key: "<API key from Band>"
+proposal:
+  agent_id: "<ID from Band>"
+  api_key: "<API key from Band>"
