@@ -2,6 +2,33 @@
 
 **The AI bid team that learns why you lost.**
 
+[![Demo video](https://img.shields.io/badge/Demo-YouTube-red)](https://youtu.be/WbIuCn83Ksk)
+[![Memory](https://img.shields.io/badge/Memory-Hindsight-blue)](https://hindsight.vectorize.io/)
+[![Agents](https://img.shields.io/badge/Agents-Band-purple)](https://www.band.ai)
+
+> Same tender. Same agents. One switch. Memory OFF repeats three past
+> mistakes; memory ON flags every one of them, citing the bid that taught it.
+
+| Memory OFF | Memory ON |
+|---|---|
+| Generic checklist, 3 documents quietly missing | ISO copy + turnover proof flagged — past bids lost for exactly those gaps |
+| Draft price +11%, no warning | Warns +11% repeats a losing pattern; recommends the +1% to +3% winning band |
+| EMD on the official deadline day | Internal EMD deadline moved 3 days early — late EMD rejected a bid before |
+
+```mermaid
+flowchart LR
+    H[Human bid manager] -->|mentions| E[Eligibility Agent]
+    E -->|recall: document rejections| M[(Hindsight memory bank)]
+    E -->|handoff| P[Pricing Agent]
+    P -->|recall: win/loss price bands| M
+    P -->|handoff| R[Proposal Agent]
+    R -->|recall: late-EMD failures| M
+    R -->|approval mention| H
+    M -->|reflect: lessons view| D[Dashboard OFF/ON]
+```
+
+**The AI bid team that learns why you lost.**
+
 Small companies bid for government and corporate tenders and keep losing
 for repeat reasons: a missing document, EMD paid late, price too high.
 BidMemory remembers every bid outcome with
