@@ -63,7 +63,7 @@ def make_graph_factory(role):
             text = strip_leading_mentions(
                 match.group("text") if match else content).strip()
             try:
-                answer, mentions = build_reply(role, text)
+                answer, mentions = await asyncio.to_thread(build_reply, role, text)
             except Exception as exc:  # tell the room, don't die silently
                 answer = f"{USER_HANDLE} {role} agent error: {exc}"
                 mentions = [USER_HANDLE]

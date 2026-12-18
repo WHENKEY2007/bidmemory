@@ -1,43 +1,67 @@
 # BidMemory
 
-An AI bid team that remembers why past tenders were won or lost, and uses
-that memory to stop the same mistakes on the next bid.
+**The AI bid team that learns why you lost.**
 
-Three agents collaborate in a Band room — Eligibility (documents), Pricing
-(price band), Proposal (deadlines) — with a human bid manager approving.
-Nothing is submitted automatically.
+Small companies bid for government and corporate tenders and keep losing
+for repeat reasons: a missing document, EMD paid late, price too high.
+BidMemory remembers every bid outcome with
+[Hindsight](https://hindsight.vectorize.io/) memory and makes the next
+bid smarter. Three specialist agents collaborate in a
+[Band](https://www.band.ai) room with the human bid manager:
+
+- **Eligibility Agent** — checks documents against remembered rejection
+  reasons, then mentions the Pricing Agent.
+- **Pricing Agent** — recommends a price band from past wins/losses, then
+  mentions the Proposal Agent.
+- **Proposal Agent** — sets early deadlines (EMD first), then mentions the
+  human bid manager for approval. Nothing is submitted automatically.
 
 ## How Hindsight memory is used
 
-- **Retain**: each past bid outcome (won/lost + concrete reason) is retained
-  in a Hindsight bank named `bidmemory` (`seed_memory.py`, `memory.py`).
-  Demo bids are seeded and labelled as demo data.
-- **Recall**: before advising on a new tender, agents recall relevant past
-  outcomes; every warning cites the recalled bid that caused it
-  (`bid_agents.py`). With memory off (empty recall) the same tender gets
-  only a generic checklist — that contrast is the demo.
-- **Reflect**: the dashboard shows a reflect summary of lessons across all
-  retained outcomes.
+- **Retain:** every bid outcome (win/loss, reason, price gap, documents
+  missed) is stored in the `bidmemory` memory bank (`seed_memory.py`).
+- **Recall:** before planning a new bid, agents recall similar past bids
+  and surface the exact mistakes to avoid, with the past bid cited.
+- **Reflect:** a lessons view summarises patterns across past bids —
+  most-missed documents, winning price band (+1% to +3% over base in the
+  demo data), and the late-EMD pattern.
 
-Hindsight: https://hindsight.vectorize.io/ ·
-https://github.com/vectorize-io/hindsight ·
-https://vectorize.io/what-is-agent-memory
+The dashboard has a memory OFF/ON toggle: OFF gives a generic checklist
+with no warnings; ON flags the missing ISO copy and turnover proof,
+warns the draft price repeats a losing pattern, and moves EMD early.
+That visible before/after is the point of the project.
+
+Seeded bids are demo data, labelled as such. No real win-rate claims.
 
 ## Run it
 
-1. Copy `.env.example` to `.env`, add your Hindsight and Groq keys.
-2. Register the agents in Band, copy `agent_config.example.yaml` to
-   `agent_config.yaml`, add agent IDs/keys. Never commit either file.
-3. `pip install -r requirements.txt`
-4. `python seed_memory.py`  (once — re-running duplicates memories)
-5. `streamlit run dashboard.py`  (toggle memory OFF/ON)
+```powershell
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+# create .env with HINDSIGHT_API_KEY and GROQ_API_KEY (see .env.example)
+# create agent_config.yaml with Band agent IDs/keys (see agent_config.example.yaml)
+.\.venv\Scripts\python.exe seed_memory.py        # retain + recall + reflect
+.\.venv\Scripts\python.exe test_bid_agents.py    # offline agent checks
+.\.venv\Scripts\python.exe test_band_team.py     # offline handoff checks
+.\.venv\Scripts\python.exe eligibility_agent.py  # Band agents, one terminal each
+.\.venv\Scripts\python.exe pricing_agent.py
+.\.venv\Scripts\python.exe proposal_agent.py
+.\.venv\Scripts\python.exe -m streamlit run dashboard.py
+```
+
+In Band, create a room with all three agents and mention
+`@Eligibility Agent` once — the handoff chain runs to the human approval
+mention.
 
 ## Layout
 
-- `bid_data.py` — seeded past bids (demo data) + the new tender
+- `bid_data.py` — seeded past bids (demo data) + the new live tender
 - `memory.py` — Hindsight retain/recall/reflect wrapper
-- `bid_agents.py` — Eligibility / Pricing / Proposal logic
+- `bid_agents.py` — deterministic agent logic over recalled facts
+- `band_team.py`, `*_agent.py` — Band room agents and handoffs
 - `dashboard.py` — Streamlit memory OFF/ON demo
-- `eligibility_agent.py` — Band remote agent
+- `spike_*.py`, `check_env.py` — setup verification
 
-Article: [FILL link] · Demo video: [FILL link]
+## Demo
+
+- Video: https://youtu.be/WbIuCn83Ksk
